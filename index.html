@@ -69,6 +69,16 @@
 <h2>📌 今日速览 <span id="todayDate" style="color:var(--mut);font-size:12px;letter-spacing:0"></span></h2>
 <div class="grid g3" id="todayGrid"></div>
 
+<h2>📈 本周数据 <span id="weekRange" style="color:var(--mut);font-size:12px;letter-spacing:0"></span></h2>
+<div class="grid g2" id="weekGrid"></div>
+
+<h2>🧪 本周发出测试</h2>
+<div class="grid g2" id="weekTestGrid"></div>
+
+<h2>👥 月度入职 & 渠道占比 <span id="hireRange" style="color:var(--mut);font-size:12px;letter-spacing:0"></span></h2>
+<div class="grid g4" id="hireMonths"></div>
+<div class="card" id="hireBars" style="margin-top:14px"></div>
+
 <h2>🔗 核心系统入口</h2>
 <div class="grid g5">
   <a class="card" href="https://rcniu152y9qw.feishu.cn/wiki/OJoFwk1lCi2u75k1tKkcyfwtnke" target="_blank">
@@ -156,6 +166,48 @@
       <div class="card"><div class="ic">⚠️</div><div class="t">待跟进</div><div class="d">${(d.followups||[]).join("<br>")||"—"}</div></div>`;
   }
   renderToday();
+
+  // ===== 本周数据 / 本周测试 / 月度入职（章月） =====
+  const P = window.P_DATA || {
+    week: { range: "12.14 - 12.20（本周，按天累计）", days: [{ d: "12.14", n: 7 }, { d: "12.15", n: 7 }], itv: 8 },
+    weekTest: { range: "测试跟进表 12.14-12.16 发出", total: 7, st: [["测试中", 6], ["已回收待反馈", 1]], names: "蒲星竹 · 阳岚 · 陈中元 · 郭飞扬 · 刘亚琳 · 王颖慧 · 许高华" },
+    hire: {
+      range: "知识库·入职表（2026年）9/10/11/12 月名单",
+      months: [
+        { m: "9月", n: 8, ch: [["BOSS", 7], ["猎头", 1]] },
+        { m: "10月", n: 8, ch: [["BOSS", 6], ["复推", 1], ["微信", 1]] },
+        { m: "11月", n: 4, ch: [["BOSS", 4]] },
+        { m: "12月", n: 5, ch: [["BOSS", 5]] }
+      ],
+      all: { n: 25, ch: [["BOSS", 22], ["猎头", 1], ["复推", 1], ["微信", 1]] }
+    }
+  };
+  function chip(a,b,color){return `<span style="display:inline-block;background:${color||"#1E3450"};border:1px solid #2A4565;border-radius:99px;padding:3px 10px;font-size:11.5px;margin:4px 4px 0 0">${a} <b style="color:#00C2A8">${b}</b></span>`;}
+  function renderP(){
+    // 本周
+    const w=P.week||{days:[]};
+    const tot=(w.days||[]).reduce((s,x)=>s+x.n,0);
+    const max=Math.max(1,...(w.days||[]).map(x=>x.n));
+    const bars=(w.days||[]).map(x=>`<div style="display:flex;flex-direction:column;align-items:center;gap:4px;flex:1"><div style="height:70px;display:flex;align-items:flex-end"><div style="width:26px;height:${Math.round(x.n/max*70)||2}px;border-radius:4px 4px 0 0;background:#00C2A8"></div></div><div style="font-size:10px;color:#8FA3B8">${x.d}</div><div style="font-size:11px;font-weight:700">${x.n}</div></div>`).join("");
+    document.getElementById("weekGrid").innerHTML=`
+      <div class="card"><div class="ic">📨</div><div class="t">本周推荐累计 ${tot} 份</div><div style="display:flex;gap:6px;margin-top:8px">${bars||'<span style="color:#8FA3B8;font-size:12px">暂无数据</span>'}</div></div>
+      <div class="card"><div class="ic">🎤</div><div class="t">本周面试 ${w.itv||0} 场</div><div class="d">日历累计（周一至今日）</div></div>`;
+    document.getElementById("weekRange").textContent="· "+(w.range||"");
+    // 本周测试
+    const t=P.weekTest||{st:[]};
+    document.getElementById("weekTestGrid").innerHTML=`
+      <div class="card"><div class="ic">🧪</div><div class="t">本周发出测试 ${t.total||0} 份</div><div style="margin-top:4px">${(t.st||[]).map(p=>chip(p[0],p[1])).join("")||chip("无",0)}</div><div class="d" style="margin-top:8px;line-height:1.7">${t.names||"—"}</div></div>
+      <div class="card"><div class="ic">📌</div><div class="t">待跟进</div><div class="d">${(t.st||[]).filter(p=>p[0]!="测试中").map(p=>`${p[0]} ${p[1]} 份`).join("<br>")||"全部测试中"}</div></div>`;
+    // 月度入职
+    const h=P.hire||{months:[],all:{}};
+    document.getElementById("hireMonths").innerHTML=(h.months||[]).map(x=>`<div class="card small"><div class="t">${x.m}入职</div><div style="font-size:24px;font-weight:800;color:#00C2A8;margin:4px 0">${x.n||0}<span style="font-size:12px;color:#8FA3B8;font-weight:400"> 人</span></div><div>${(x.ch||[]).map(p=>chip(p[0],p[1])).join("")}</div></div>`).join("");
+    const n=(h.all&&h.all.n)||0;
+    const colors={BOSS:"#00C2A8",内推:"#3FA9F5",猎头:"#FFC857",复推:"#FF6B6B",微信:"#9B7BFF"};
+    const rows=((h.all&&h.all.ch)||[]).map(p=>{const pct=n?Math.round(p[1]/n*100):0;return `<div style="display:flex;align-items:center;gap:10px;margin:7px 0"><div style="width:56px;font-size:12.5px;color:#8FA3B8">${p[0]}</div><div style="flex:1;height:14px;background:#1E3450;border-radius:99px;overflow:hidden"><div style="width:${pct}%;height:100%;background:${colors[p[0]]||"#8FA3B8"}"></div></div><div style="width:92px;text-align:right;font-size:12.5px">${p[1]} 人 · <b>${pct}%</b></div></div>`;}).join("");
+    document.getElementById("hireBars").innerHTML=`<div class="t" style="margin-bottom:8px">渠道占比（累计 ${n} 人 · 章月）</div>${rows}`;
+    document.getElementById("hireRange").textContent="· "+(h.range||"");
+  }
+  renderP();
   // 时间
   function tick(){
     const d=new Date();
