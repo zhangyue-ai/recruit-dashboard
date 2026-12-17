@@ -244,32 +244,23 @@
     document.body.appendChild(a);a.click();a.remove();
   }
 
-  // ===== 导出 CSV（本周推荐/面试/测试 + 月度入职 · 个人版）=====
+  // ===== 导出 CSV（竖版长表：一行一条记录 · 个人版）=====
   function exportCSV(){
     const d=(window.TODAY_DATA)||TODAY||{};
     const P2=(window.P_DATA)||P||{};
-    const B=[];
+    const rows=[["员工","类型","日期","候选人","岗位","数量","备注"]];
     const w=P2.week||{};
-    const b1=[["本周推荐","",""],["员工","日期","推荐份数"]];
-    (w.days||[]).forEach(x=>b1.push(["章月",x.d,x.n]));
-    b1.push(["章月","本周合计",(w.days||[]).reduce((s,x)=>s+x.n,0)]);
-    B.push(b1);
-    const b2=[["本周面试（"+((w.itv||0))+" 场）","",""],["员工","候选人","岗位"]];
-    splitNames(w.itvNames).forEach(p=>b2.push(["章月",p[0],p[1]]));
-    b2.push(["章月","合计",(w.itv||0)+" 场"]);
-    B.push(b2);
+    (w.days||[]).forEach(x=>rows.push(["章月","推荐",x.d,"","",x.n,""]));
+    rows.push(["章月","推荐合计","本周","","",(w.days||[]).reduce((s,x)=>s+x.n,0),w.range||""]);
+    splitNames(w.itvNames).forEach(p=>rows.push(["章月","面试","",p[0],p[1],"",w.range||""]));
     const t=P2.weekTest||{};
-    const b3=[["本周测试（"+(t.total||0)+" 份）","","",""],["员工","候选人","岗位","备注"]];
-    splitNames(t.names).forEach(p=>b3.push(["章月",p[0],p[1],""]));
-    b3.push(["章月","状态汇总","",(t.st||[]).map(s=>s[0]+" "+s[1]).join(" / ")]);
-    b3.push(["章月","合计",(t.total||0)+" 份",""]);
-    B.push(b3);
+    splitNames(t.names).forEach(p=>rows.push(["章月","测试","",p[0],p[1],"",t.range||""]));
+    rows.push(["章月","测试状态汇总","","","",t.total||0,(t.st||[]).map(s=>s[0]+" "+s[1]).join(" / ")]);
     const h=P2.hire||{};
-    const b4=[["入职（"+(h.range||"")+"）","","",""],["员工","月份","入职人数","渠道分布"]];
-    (h.months||[]).forEach(m=>b4.push(["章月",m.m,m.n,(m.ch||[]).map(c=>c[0]+" "+c[1]).join(" / ")]));
-    if(h.all)b4.push(["章月","累计",h.all.n,(h.all.ch||[]).map(c=>c[0]+" "+c[1]).join(" / ")]);
-    B.push(b4);
-    dlCSV(B,"章月_招聘工作台_"+(d.date||new Date().toISOString().slice(0,10))+".csv");
+    (h.months||[]).forEach(m=>rows.push(["章月","入职",m.m,"","",m.n,(m.ch||[]).map(c=>c[0]+" "+c[1]).join(" / ")]));
+    const a=(h.all||{});
+    rows.push(["章月","入职累计","2026","","",a.n||0,(a.ch||[]).map(c=>c[0]+" "+c[1]).join(" / ")]);
+    dlCSV([rows],"章月_招聘工作台_"+(d.date||new Date().toISOString().slice(0,10))+".csv");
   }
 
 </script>
