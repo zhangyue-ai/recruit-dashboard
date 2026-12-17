@@ -159,7 +159,7 @@
   renderToday();
 
   // ===== 本周数据 / 本周测试 / 月度入职（章月） =====
-  const P = window.P_DATA || {"week": {"range": "12.11 - 12.17（上周五~本周四）", "days": [{"d": "12.11", "n": 9}, {"d": "12.14", "n": 7}, {"d": "12.15", "n": 7}, {"d": "12.16", "n": 11}], "itv": 15}, "weekTest": {"range": "测试跟进表 12.11-12.17 发出", "total": 9, "st": [["测试中", 6], ["已回收待反馈", 1], ["测试通过", 2]], "names": "李润超 · 王闻泷 · 蒲星竹 · 阳岚 · 陈中元 · 郭飞扬 · 刘亚琳 · 王颖慧 · 许高华"}, "hire": {"range": "知识库·入职表（2026年）9/10/11/12 月名单", "months": [{"m": "9月", "n": 8, "ch": [["BOSS", 7], ["猎头", 1]]}, {"m": "10月", "n": 8, "ch": [["BOSS", 6], ["复推", 1], ["微信", 1]]}, {"m": "11月", "n": 4, "ch": [["BOSS", 4]]}, {"m": "12月", "n": 5, "ch": [["BOSS", 5]]}], "all": {"n": 25, "ch": [["BOSS", 22], ["猎头", 1], ["复推", 1], ["微信", 1]]}}};
+  const P = window.P_DATA || {"week": {"range": "12.11 - 12.17（上周五~本周四）", "days": [{"d": "12.11", "n": 9}, {"d": "12.14", "n": 7}, {"d": "12.15", "n": 7}, {"d": "12.16", "n": 11}], "itv": 15, "itvNames": "王闻泷 · 张翔宇 · 陈世豪 · 马路遥 · 罗滨沅 · 易俊容 · 邓武 · 陈佳毅 · 王闻泷(复试) · 李润超 · 黄肖瑶 · 蒋柯 · 刘慧敏 · 张宇 · 尹龙月"}, "weekTest": {"range": "测试跟进表 12.11-12.17 发出", "total": 9, "st": [["测试中", 6], ["已回收待反馈", 1], ["测试通过", 2]], "names": "李润超 · 王闻泷 · 蒲星竹 · 阳岚 · 陈中元 · 郭飞扬 · 刘亚琳 · 王颖慧 · 许高华"}, "hire": {"range": "知识库·入职表（2026年）9/10/11/12 月名单", "months": [{"m": "9月", "n": 8, "ch": [["BOSS", 7], ["猎头", 1]]}, {"m": "10月", "n": 8, "ch": [["BOSS", 6], ["复推", 1], ["微信", 1]]}, {"m": "11月", "n": 4, "ch": [["BOSS", 4]]}, {"m": "12月", "n": 5, "ch": [["BOSS", 5]]}], "all": {"n": 25, "ch": [["BOSS", 22], ["猎头", 1], ["复推", 1], ["微信", 1]]}}};
   function chip(a,b,color){return `<span style="display:inline-block;background:${color||"#1E3450"};border:1px solid #2A4565;border-radius:99px;padding:3px 10px;font-size:11.5px;margin:4px 4px 0 0">${a} <b style="color:#00C2A8">${b}</b></span>`;}
   function renderP(){
     // 本周
@@ -169,7 +169,7 @@
     const bars=(w.days||[]).map(x=>`<div style="display:flex;flex-direction:column;align-items:center;gap:4px;flex:1"><div style="height:70px;display:flex;align-items:flex-end"><div style="width:26px;height:${Math.round(x.n/max*70)||2}px;border-radius:4px 4px 0 0;background:#00C2A8"></div></div><div style="font-size:10px;color:#8FA3B8">${x.d}</div><div style="font-size:11px;font-weight:700">${x.n}</div></div>`).join("");
     document.getElementById("weekGrid").innerHTML=`
       <div class="card"><div class="ic">📨</div><div class="t">本周推荐累计 ${tot} 份</div><div style="display:flex;gap:6px;margin-top:8px">${bars||'<span style="color:#8FA3B8;font-size:12px">暂无数据</span>'}</div></div>
-      <div class="card"><div class="ic">🎤</div><div class="t">本周面试 ${w.itv||0} 场</div><div class="d">日历累计（周一至今日）</div></div>`;
+      <div class="card"><div class="ic">🎤</div><div class="t">本周面试 ${w.itv||0} 场</div><div class="d">${(w.itvNames||"").split(" · ").join("<br>")||"—"}</div></div>`;
     document.getElementById("weekRange").textContent="· "+(w.range||"");
     // 本周测试
     const t=P.weekTest||{st:[]};
