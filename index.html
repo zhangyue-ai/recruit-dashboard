@@ -244,21 +244,21 @@
     document.body.appendChild(a);a.click();a.remove();
   }
 
-  // ===== 导出 CSV（横向一列一人：第一行=招聘姓名，下面=各项数据 · 个人版）=====
+  // ===== 导出 CSV（竖排版：文字行 + 下一行数字 · 个人版）=====
   function exportCSV(){
     const d=(window.TODAY_DATA)||TODAY||{};
     const P2=(window.P_DATA)||P||{};
     const w=P2.week||{};const t=P2.weekTest||{};const h=P2.hire||{};
-    const rows=[["指标","章月"]];
+    const rows=[["","章月"]];
+    const push=(name,v)=>{rows.push([name,""]);rows.push(["",v||0]);};
     const days=w.days||[];
-    const rec=days.reduce((s,x)=>s+x.n,0);
-    rows.push(["本周推荐",rec]);
-    days.forEach(x=>rows.push(["　推荐 "+x.d,x.n]));
-    rows.push(["本周面试",w.itv||0]);
-    rows.push(["本周测试",t.total||0]);
-    (t.st||[]).forEach(p=>rows.push(["　"+p[0],p[1]]));
-    (h.months||[]).forEach(m=>rows.push(["入职 "+m.m,m.n]));
-    if(h.all)rows.push(["入职累计（9-12月）",h.all.n]);
+    push("本周推荐",days.reduce((s,x)=>s+x.n,0));
+    days.forEach(x=>push("　　推荐 "+x.d,x.n));
+    push("本周面试",w.itv||0);
+    push("本周测试",t.total||0);
+    (t.st||[]).forEach(p=>push("　　"+p[0],p[1]));
+    (h.months||[]).forEach(m=>push("入职 "+m.m,m.n));
+    if(h.all)push("入职累计（9-12月）",h.all.n);
     dlCSV([rows],"章月_招聘工作台_"+(d.date||new Date().toISOString().slice(0,10))+".csv");
   }
 
