@@ -64,6 +64,7 @@
     <h1>🎯 招聘组 · 每日工作台</h1>
   </div>
   <div class="date" id="clock"></div>
+  <button onclick="exportCSV()" style="margin-left:14px;padding:8px 14px;border-radius:10px;border:1px solid #2A4565;background:#12314A;color:#00C2A8;font-weight:700;font-size:13px;cursor:pointer">⬇ 导出 CSV</button>
 </header>
 
 <h2>📌 今日速览 <span id="todayDate" style="color:var(--mut);font-size:12px;letter-spacing:0"></span></h2>
@@ -230,6 +231,31 @@
   function toggle(i){state[i]=!state[i];localStorage.setItem(KEY,JSON.stringify(state));render();}
   function resetTodo(){state=DEF.map(()=>false);localStorage.setItem(KEY,JSON.stringify(state));render();}
   render();tick();setInterval(tick,30000);
+  // ===== 导出 CSV =====
+  function csvCell(v){v=String(v==null?"":v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+  function splitNames(s){return (s||"").split(" · ").filter(Boolean).map(x=>{const i=x.indexOf("·");return i>0?[x.slice(0,i),x.slice(i+1)]:[x,""];});}
+  function exportCSV(){
+    const rows=[["模块","专员","类别/时间","姓名","岗位","备注"]];
+    const d=TODAY||{};
+    (d.interviews||[]).forEach(x=>rows.push(["今日面试","章月",x.t||"",x.name||"",x.pos||"",x.round||""]));
+    const rec=d.recommendations||{};
+    rows.push(["昨日推荐汇总","章月",d.date||"","","","共"+(rec.total||0)+"份："+(rec.detail||"")]);
+    splitNames(rec.names).forEach(p=>rows.push(["昨日推荐名单","章月",d.date||"",p[0],p[1],""]));
+    const w=(P&&P.week)||{};
+    (w.days||[]).forEach(x=>rows.push(["本周推荐","章月",x.d,"","",x.n+" 份"]));
+    splitNames(w.itvNames).forEach(p=>rows.push(["本周面试","章月","","",p[1],p[0]]));
+    const t=(P&&P.weekTest)||{};
+    (t.st||[]).forEach(s=>rows.push(["本周测试-状态","章月","",s[0]+" "+s[1]+" 份","",""]));
+    splitNames(t.names).forEach(p=>rows.push(["本周测试","章月","",p[0],p[1],""]));
+    const h=(P&&P.hire)||{};
+    (h.months||[]).forEach(m=>rows.push(["月度入职","章月",m.m,"",(m.ch||[]).map(c=>c[0]+" "+c[1]).join(" / "),m.n+" 人"]));
+    const csv="\uFEFF"+rows.map(r=>r.map(csvCell).join(",")).join("\r\n");
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+    a.download="章月_招聘工作台_"+(new Date().toISOString().slice(0,10))+".csv";
+    document.body.appendChild(a);a.click();a.remove();
+  }
+
 </script>
 </body>
 </html>
