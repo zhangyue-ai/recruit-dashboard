@@ -244,40 +244,31 @@
     document.body.appendChild(a);a.click();a.remove();
   }
 
-  // ===== 导出 CSV（分块格式 · 个人版）=====
+  // ===== 导出 CSV（本周推荐/面试/测试 + 月度入职 · 个人版）=====
   function exportCSV(){
     const d=(window.TODAY_DATA)||TODAY||{};
     const P2=(window.P_DATA)||P||{};
     const B=[];
-    B.push([["招聘组 · 章月个人工作台 数据导出"],["日期",d.date||"","更新",d.updated||""]]);
-    const w=P2.week||{};const days=(w.days||[]);
-    const b1=[["一、顾问推荐（本周，上周五~本周四）"],["顾问","日期","推荐份数"]];
-    days.forEach(x=>b1.push(["章月",x.d,x.n]));
-    b1.push(["章月","本周合计",days.reduce((s,x)=>s+x.n,0)]);
+    const w=P2.week||{};
+    const b1=[["本周推荐","",""],["员工","日期","推荐份数"]];
+    (w.days||[]).forEach(x=>b1.push(["章月",x.d,x.n]));
+    b1.push(["章月","本周合计",(w.days||[]).reduce((s,x)=>s+x.n,0)]);
     B.push(b1);
-    const rec=d.recommendations||{};
-    const b2=[["二、顾问推荐 · 昨日明细（"+ (d.date||"") +" 抓取）"],["顾问","候选人","岗位"]];
-    splitNames(rec.names).forEach(p=>b2.push(["章月",p[0],p[1]]));
-    b2.push(["章月","合计 "+(rec.total||0)+" 份",rec.detail||""]);
+    const b2=[["本周面试（"+((w.itv||0))+" 场）","",""],["员工","候选人","岗位"]];
+    splitNames(w.itvNames).forEach(p=>b2.push(["章月",p[0],p[1]]));
+    b2.push(["章月","合计",(w.itv||0)+" 场"]);
     B.push(b2);
-    const b3=[["三、面试 · 今日（"+(d.date||"")+"）"],["顾问","时间","候选人","岗位","轮次"]];
-    (d.interviews||[]).forEach(x=>b3.push(["章月",x.t,x.name,x.pos,x.round||""]));
-    B.push(b3);
-    const b4=[["四、面试 · 本周（"+(w.range||"")+"，共"+(w.itv||0)+"场）"],["顾问","候选人","岗位"]];
-    splitNames(w.itvNames).forEach(p=>b4.push(["章月",p[0],p[1]]));
-    B.push(b4);
     const t=P2.weekTest||{};
-    const b5=[["五、本周发出测试 · 状态汇总（"+(t.range||"")+"，共"+(t.total||0)+"份）"],["顾问","状态","份数"]];
-    (t.st||[]).forEach(s=>b5.push(["章月",s[0],s[1]]));
-    B.push(b5);
-    const b6=[["六、本周发出测试 · 名单"],["顾问","候选人","岗位"]];
-    splitNames(t.names).forEach(p=>b6.push(["章月",p[0],p[1]]));
-    B.push(b6);
+    const b3=[["本周测试（"+(t.total||0)+" 份）","","",""],["员工","候选人","岗位","备注"]];
+    splitNames(t.names).forEach(p=>b3.push(["章月",p[0],p[1],""]));
+    b3.push(["章月","状态汇总","",(t.st||[]).map(s=>s[0]+" "+s[1]).join(" / ")]);
+    b3.push(["章月","合计",(t.total||0)+" 份",""]);
+    B.push(b3);
     const h=P2.hire||{};
-    const b7=[["七、月度入职 · 渠道占比（"+(h.range||"")+"）"],["月份","入职人数","渠道分布"]];
-    (h.months||[]).forEach(m=>b7.push([m.m,m.n,(m.ch||[]).map(c=>c[0]+" "+c[1]).join(" / ")]));
-    if(h.all)b7.push(["累计",h.all.n,(h.all.ch||[]).map(c=>c[0]+" "+c[1]).join(" / ")]);
-    B.push(b7);
+    const b4=[["入职（"+(h.range||"")+"）","","",""],["员工","月份","入职人数","渠道分布"]];
+    (h.months||[]).forEach(m=>b4.push(["章月",m.m,m.n,(m.ch||[]).map(c=>c[0]+" "+c[1]).join(" / ")]));
+    if(h.all)b4.push(["章月","累计",h.all.n,(h.all.ch||[]).map(c=>c[0]+" "+c[1]).join(" / ")]);
+    B.push(b4);
     dlCSV(B,"章月_招聘工作台_"+(d.date||new Date().toISOString().slice(0,10))+".csv");
   }
 
