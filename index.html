@@ -90,6 +90,7 @@
 
 <h2>📌 今日速览 <span id="todayDate" style="color:var(--mut);font-size:12px;letter-spacing:0"></span></h2>
 <div class="grid g3" id="todayGrid"></div>
+<div id="todayNote" style="font-size:12px;color:#FFC857;margin:-4px 0 12px"></div>
 
 <h2>📅 待面试 <span id="upcomingDate" style="color:var(--mut);font-size:12px;letter-spacing:0"></span></h2>
 <div class="grid g3" id="upcomingGrid"></div>
@@ -161,26 +162,27 @@
 </footer>
 
 <script>
-  window.TODAY_DATA = {"date": "2026-12-18", "updated": "2026-12-18 14:05（真实数据）", "interviews": [{"t": "11:00", "name": "阳岚", "pos": "视频广告设计师", "round": "初试·视频"}, {"t": "14:30", "name": "王智永", "pos": "AI动画导演", "round": "初试·视频"}], "recommendations": {"total": 3, "detail": "视频广告设计师 3（12.17 章月）", "names": "袁秋雨·视频广告设计师 · 冯竞成·视频广告设计师 · 张豪杰·视频广告设计师"}, "followups": ["王智永 14:30 视频初试（AI动画导演）", "阳岚 11:00 初试（视频广告设计师）→ 面试结果待回填 MOKA", "⚠️ 蒋柯（视频复试）、邓武（视频复试）已取消（吕珊珊请假，改期）", "昨日推荐 3 份：3 份「复筛中」待部门反馈（视频广告设计师）"], "upcoming": [], "yInterviews": [{"t": "15:30", "name": "张宇", "pos": "AI动画导演", "round": "初试"}, {"t": "16:00", "name": "尹龙月", "pos": "2D素材组长", "round": "初试"}]};
-  window.P_DATA = {"week": {"range": "12.18 - 12.24（上周五~本周四）", "days": [], "itv": 2, "itvNames": "阳岚·视频广告设计师 · 王智永·AI动画导演"}, "weekTest": {"range": "测试跟进表 12.18-12.24 发出", "total": 0, "st": [], "names": ""}, "hire": {"range": "知识库·入职表（2026年）9/10/11/12 月名单", "months": [{"m": "9月", "n": 8, "ch": [["BOSS", 7], ["猎头", 1]]}, {"m": "10月", "n": 8, "ch": [["BOSS", 6], ["复推", 1], ["微信", 1]]}, {"m": "11月", "n": 4, "ch": [["BOSS", 4]]}, {"m": "12月", "n": 5, "ch": [["BOSS", 5]]}], "all": {"n": 25, "ch": [["BOSS", 22], ["猎头", 1], ["复推", 1], ["微信", 1]]}, "week": {"range": "12.18-12.24", "n": 0, "names": ""}}};
+  window.TODAY_DATA = {"date": "2026-12-21", "updated": "2026-12-21 09:08（真实数据）", "interviews": [{"t": "17:00", "name": "龚丽萍", "pos": "spine动画设计师", "round": "初试·现场"}], "recommendations": {"total": 5, "dateLabel": "12.18（上周五数据）", "detail": "AI动画导演 1 / 视频广告设计师 2 / 2D素材组长 2（另有 1 行空白占位未计入）", "names": "周安·AI动画导演 · 林希·视频广告设计师 · 崔瀚文·视频广告设计师 · 赵震天·2D素材组长 · 罗珅·2D素材组长"}, "followups": ["17:00 龚丽萍 · spine动画设计师（现场初试）→ 面试结果待回填 MOKA", "昨日（12.18）推荐 5 份：4 份「复筛中」待部门反馈、1 份「测试中」（崔瀚文·视频广告设计师）", "周六、周日无新数据（周末不更新）；昨日推荐 / 昨日面试取上周五 12.18", "本周面试累计 3 场（12.18 阳岚、王智永；12.21 龚丽萍）"], "upcoming": [], "yInterviews": [{"t": "11:00", "name": "阳岚", "pos": "视频广告设计师", "round": "初试·视频"}, {"t": "14:30", "name": "王智永", "pos": "AI动画导演", "round": "初试·视频"}], "yLabel": "12.18（上周五数据）", "note": "ℹ️ 周六、周日无新数据；昨日推荐 / 昨日面试为 12.18（上周五数据）"};
+  window.P_DATA = {"week": {"range": "12.18 - 12.24（上周五~本周四）", "days": [{"d": "12.18", "n": 5}], "itv": 3, "itvNames": "阳岚·视频广告设计师 · 王智永·AI动画导演 · 龚丽萍·spine动画设计师"}, "weekTest": {"range": "测试跟进表 12.18-12.24 发出", "total": 2, "st": [["测试中", 2]], "names": "崔瀚文·游戏视频设计师 · 王智永·AI动画导演"}, "hire": {"range": "知识库·入职表（2026年）9/10/11/12 月名单", "months": [{"m": "9月", "n": 8, "ch": [["BOSS", 7], ["猎头", 1]]}, {"m": "10月", "n": 8, "ch": [["BOSS", 6], ["复推", 1], ["微信", 1]]}, {"m": "11月", "n": 4, "ch": [["BOSS", 4]]}, {"m": "12月", "n": 5, "ch": [["BOSS", 5]]}], "all": {"n": 25, "ch": [["BOSS", 22], ["猎头", 1], ["复推", 1], ["微信", 1]]}, "week": {"range": "12.18-12.24", "n": 0, "names": ""}}};
   // ===== 今日数据（每日 cron 自动更新这一天） =====
-  const TODAY = window.TODAY_DATA || {"date": "2026-12-18", "updated": "2026-12-18 14:05（真实数据）", "interviews": [{"t": "11:00", "name": "阳岚", "pos": "视频广告设计师", "round": "初试·视频"}, {"t": "14:30", "name": "王智永", "pos": "AI动画导演", "round": "初试·视频"}], "recommendations": {"total": 3, "detail": "视频广告设计师 3（12.17 章月）", "names": "袁秋雨·视频广告设计师 · 冯竞成·视频广告设计师 · 张豪杰·视频广告设计师"}, "followups": ["王智永 14:30 视频初试（AI动画导演）", "阳岚 11:00 初试（视频广告设计师）→ 面试结果待回填 MOKA", "⚠️ 蒋柯（视频复试）、邓武（视频复试）已取消（吕珊珊请假，改期）", "昨日推荐 3 份：3 份「复筛中」待部门反馈（视频广告设计师）"], "upcoming": [], "yInterviews": [{"t": "15:30", "name": "张宇", "pos": "AI动画导演", "round": "初试"}, {"t": "16:00", "name": "尹龙月", "pos": "2D素材组长", "round": "初试"}]};
+  const TODAY = window.TODAY_DATA || {"date": "2026-12-21", "updated": "2026-12-21 09:08（真实数据）", "interviews": [{"t": "17:00", "name": "龚丽萍", "pos": "spine动画设计师", "round": "初试·现场"}], "recommendations": {"total": 5, "dateLabel": "12.18（上周五数据）", "detail": "AI动画导演 1 / 视频广告设计师 2 / 2D素材组长 2（另有 1 行空白占位未计入）", "names": "周安·AI动画导演 · 林希·视频广告设计师 · 崔瀚文·视频广告设计师 · 赵震天·2D素材组长 · 罗珅·2D素材组长"}, "followups": ["17:00 龚丽萍 · spine动画设计师（现场初试）→ 面试结果待回填 MOKA", "昨日（12.18）推荐 5 份：4 份「复筛中」待部门反馈、1 份「测试中」（崔瀚文·视频广告设计师）", "周六、周日无新数据（周末不更新）；昨日推荐 / 昨日面试取上周五 12.18", "本周面试累计 3 场（12.18 阳岚、王智永；12.21 龚丽萍）"], "upcoming": [], "yInterviews": [{"t": "11:00", "name": "阳岚", "pos": "视频广告设计师", "round": "初试·视频"}, {"t": "14:30", "name": "王智永", "pos": "AI动画导演", "round": "初试·视频"}], "yLabel": "12.18（上周五数据）", "note": "ℹ️ 周六、周日无新数据；昨日推荐 / 昨日面试为 12.18（上周五数据）"};
   function renderToday(){
     const g=document.getElementById("todayGrid"); if(!g) return;
     const d=TODAY;
     document.getElementById("todayDate").textContent = "· 更新于 " + (d.updated||d.date||"");
+    const noteEl=document.getElementById("todayNote"); if(noteEl) noteEl.textContent = d.note||"";
     const itv=(d.interviews||[]).map(x=>`${x.t} ${x.name} · ${x.pos}（${x.round||""}）`).join("<br>")||"今日无面试安排";
     const rec=d.recommendations||{};
     g.innerHTML=`
       <div class="card"><div class="ic">🎤</div><div class="t">今日面试 ${(d.interviews||[]).length} 场</div><div class="d">${itv}</div></div>
-      <div class="card"><div class="ic">📨</div><div class="t">昨日推荐 ${rec.total||0} 份</div><div class="d">${rec.detail||"—"}</div><div class="d" style="margin-top:6px;line-height:1.7">${(rec.names||"").split(" · ").join("<br>")||""}</div></div>
-      <div class="card"><div class="ic">🗣</div><div class="t">昨日面试 ${(d.yInterviews||[]).length} 场</div><div class="d">${(d.yInterviews||[]).map(x=>`${x.t} ${x.name} · ${x.pos}（${x.round||""}）`).join("<br>")||"昨日无面试"}</div></div>
+      <div class="card"><div class="ic">📨</div><div class="t">昨日推荐 ${rec.total||0} 份 <span style="font-size:11px;color:#8FA3B8;font-weight:400">${rec.dateLabel||""}</span></div><div class="d">${rec.detail||"—"}</div><div class="d" style="margin-top:6px;line-height:1.7">${(rec.names||"").split(" · ").join("<br>")||""}</div></div>
+      <div class="card"><div class="ic">🗣</div><div class="t">昨日面试 ${(d.yInterviews||[]).length} 场 <span style="font-size:11px;color:#8FA3B8;font-weight:400">${d.yLabel||""}</span></div><div class="d">${(d.yInterviews||[]).map(x=>`${x.t} ${x.name} · ${x.pos}（${x.round||""}）`).join("<br>")||"昨日无面试"}</div></div>
       <div class="card"><div class="ic">⚠️</div><div class="t">待跟进</div><div class="d">${(d.followups||[]).join("<br>")||"—"}</div></div>`;
   }
   renderToday();
 
   // ===== 本周数据 / 本周测试 / 月度入职（章月） =====
-  const P = window.P_DATA || {"week": {"range": "12.18 - 12.24（上周五~本周四）", "days": [], "itv": 2, "itvNames": "阳岚·视频广告设计师 · 王智永·AI动画导演"}, "weekTest": {"range": "测试跟进表 12.18-12.24 发出", "total": 0, "st": [], "names": ""}, "hire": {"range": "知识库·入职表（2026年）9/10/11/12 月名单", "months": [{"m": "9月", "n": 8, "ch": [["BOSS", 7], ["猎头", 1]]}, {"m": "10月", "n": 8, "ch": [["BOSS", 6], ["复推", 1], ["微信", 1]]}, {"m": "11月", "n": 4, "ch": [["BOSS", 4]]}, {"m": "12月", "n": 5, "ch": [["BOSS", 5]]}], "all": {"n": 25, "ch": [["BOSS", 22], ["猎头", 1], ["复推", 1], ["微信", 1]]}, "week": {"range": "12.18-12.24", "n": 0, "names": ""}}};
+  const P = window.P_DATA || {"week": {"range": "12.18 - 12.24（上周五~本周四）", "days": [{"d": "12.18", "n": 5}], "itv": 3, "itvNames": "阳岚·视频广告设计师 · 王智永·AI动画导演 · 龚丽萍·spine动画设计师"}, "weekTest": {"range": "测试跟进表 12.18-12.24 发出", "total": 2, "st": [["测试中", 2]], "names": "崔瀚文·游戏视频设计师 · 王智永·AI动画导演"}, "hire": {"range": "知识库·入职表（2026年）9/10/11/12 月名单", "months": [{"m": "9月", "n": 8, "ch": [["BOSS", 7], ["猎头", 1]]}, {"m": "10月", "n": 8, "ch": [["BOSS", 6], ["复推", 1], ["微信", 1]]}, {"m": "11月", "n": 4, "ch": [["BOSS", 4]]}, {"m": "12月", "n": 5, "ch": [["BOSS", 5]]}], "all": {"n": 25, "ch": [["BOSS", 22], ["猎头", 1], ["复推", 1], ["微信", 1]]}, "week": {"range": "12.18-12.24", "n": 0, "names": ""}}};
   function chip(a,b,color){return `<span style="display:inline-block;background:${color||"#1E3450"};border:1px solid #2A4565;border-radius:99px;padding:3px 10px;font-size:11.5px;margin:4px 4px 0 0">${a} <b style="color:#00C2A8">${b}</b></span>`;}
   function renderP(){
     // 本周
